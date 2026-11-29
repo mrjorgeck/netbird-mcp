@@ -12,7 +12,6 @@ import type { AddressInfo } from "node:net";
  * Authorization header so the test can observe the credential on the wire.
  */
 
-const TSX = resolve("node_modules/.bin/tsx");
 const ENTRY = resolve("src/bin/stdio.ts");
 
 interface SeenRequest {
@@ -27,7 +26,7 @@ const INIT_MESSAGES = [
 ];
 
 function spawnStdioServer(env: NodeJS.ProcessEnv): ChildProcess {
-  return spawn(TSX, [ENTRY], { env, stdio: ["pipe", "pipe", "pipe"] });
+  return spawn(process.execPath, ["--import", "tsx", ENTRY], { env, stdio: ["pipe", "pipe", "pipe"] });
 }
 
 /** Send messages and resolve with the first JSON-RPC response matching id. */

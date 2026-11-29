@@ -21,7 +21,6 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
  * test can see. Unit suites passed while every wire exchange failed.
  */
 
-const TSX = resolve("node_modules/.bin/tsx");
 const ENTRY = resolve("src/bin/http.ts");
 const VERIFIER = "e2e-code-verifier-abcdefghijklmnopqrstuvwxyz0123456789";
 const CHALLENGE = createHash("sha256").update(VERIFIER).digest("base64url");
@@ -116,7 +115,7 @@ beforeAll(async () => {
   fakeApiPort = await startFakeNetBird();
   const port = 39_500 + (process.pid % 400);
   base = `http://127.0.0.1:${port}`;
-  child = spawn(TSX, [ENTRY], {
+  child = spawn(process.execPath, ["--import", "tsx", ENTRY], {
     env: {
       ...process.env,
       PORT: String(port),
